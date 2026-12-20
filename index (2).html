@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Askar Avto — продажа автомобилей в Кыргызстане</title>
+<meta name="description" content="Askar Avto — объявления о продаже автомобилей в Кыргызстане: поиск и фильтры, личный кабинет, чат с продавцом, подача объявлений с фото, рассрочка.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Askar Avto — продажа автомобилей в Кыргызстане">
+<meta property="og:description" content="Askar Avto — объявления о продаже автомобилей в Кыргызстане: поиск и фильтры, личный кабинет, чат с продавцом, подача объявлений с фото, рассрочка.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23FF6B3D'/%3E%3Cpath d='M8 28c4-10 9-16 12-16s8 6 12 16' fill='none' stroke='%231B0A04' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E5A4A">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* Layout: sticky green header, routed content area (home feed, car page, forms, chats, cabinet), fixed bottom tab bar with chat badge. */
+:root {
+  --bg: #F2F5F2; --surface: #FFFFFF; --fg: #14211C; --muted: #5B6862; --line: #DCE3DE;
+  --brand: #0E5A4A; --brand-ink: #FFFFFF; --accent: #FF6B3D; --accent-ink: #1B0A04;
+  --chip: #E6EDE8; --good: #1E7F4F; --good-bg: #DDF1E6; --danger: #C73A3A; --danger-bg: #FBE5E5;
+  --bubble-me: #0E5A4A; --bubble-me-ink: #FFFFFF; --bubble-they: #E9EEEA;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1411; --surface: #14201B; --fg: #E8EFEA; --muted: #98A79F; --line: #24342D;
+    --brand: #0F3F34; --accent: #FF7B52; --chip: #1D2C25; --good: #6FD6A0; --good-bg: #173226;
+    --danger: #FF8A8A; --danger-bg: #3A1B1B; --bubble-me: #1C7A64; --bubble-they: #1F2E28; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1411; --surface: #14201B; --fg: #E8EFEA; --muted: #98A79F; --line: #24342D;
+  --brand: #0F3F34; --accent: #FF7B52; --chip: #1D2C25; --good: #6FD6A0; --good-bg: #173226;
+  --danger: #FF8A8A; --danger-bg: #3A1B1B; --bubble-me: #1C7A64; --bubble-they: #1F2E28; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-block: 0 84px; padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--brand); }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; min-width: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--brand); color: var(--brand-ink); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.brand b { color: var(--accent); font-weight: 700; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.topr { display: flex; align-items: center; gap: 4px; }
+.iconbtn { background: transparent; border: 0; color: inherit; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.iconbtn:hover { background: rgba(255,255,255,.12); }
+.iconbtn svg { width: 22px; height: 22px; }
+.userchip { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 700; font-size: 14px; max-width: 160px; }
+.userchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.avatar.lg { width: 64px; height: 64px; font-size: 26px; }
+
+.promo { background: linear-gradient(100deg, #0A3F34, #12705B); color: #fff; }
+.promo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+.promo h2 { font-size: 17px; font-weight: 800; }
+.promo p { margin: 2px 0 0; font-size: 14px; opacity: .85; }
+.promo .tag { flex: none; background: var(--accent); color: var(--accent-ink); font-weight: 800; padding: 8px 12px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
+
+.page { padding-top: 16px; padding-bottom: 8px; }
+.back { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 4px; font-weight: 700; color: var(--muted); }
+.back svg { width: 18px; height: 18px; }
+.h1 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 12px; }
+.sub { color: var(--muted); margin: -6px 0 14px; }
+
+.search { margin-top: 16px; background: var(--surface); border-radius: 18px; padding: 16px; border: 1px solid var(--line); }
+.search h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+.field { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; height: 48px; }
+.field svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; height: 100%; outline: none; }
+.field:focus-within, .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.select, .input { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0 12px; font: inherit; min-width: 0; }
+.row .select { flex: 1 1 140px; width: auto; height: 44px; }
+textarea.input { height: auto; min-height: 110px; padding: 10px 12px; resize: vertical; }
+details.more { margin-top: 10px; }
+details.more summary { cursor: pointer; font-weight: 700; color: var(--brand); padding: 6px 0; }
+:root[data-theme="dark"] details.more summary { color: #5FD4B1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) details.more summary { color: #5FD4B1; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 16px; }
+.btn:hover { filter: brightness(1.05); }
+.btn.block { width: 100%; }
+.btn.big { height: 54px; font-size: 17px; }
+.btn.ghost { background: var(--chip); color: var(--fg); }
+.btn.brand { background: var(--brand); color: var(--brand-ink); }
+.btn.danger { background: var(--danger-bg); color: var(--danger); }
+.btn.sm { height: 38px; font-size: 14px; padding: 0 12px; border-radius: 10px; }
+.btn svg { width: 20px; height: 20px; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; margin-top: 4px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: flex; align-items: center; gap: 8px; background: var(--chip); border: 1px solid transparent; border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+.feedhead { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 12px; gap: 12px; }
+.feedhead h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.sort { height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 0 8px; font: inherit; font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-width: 0; }
+.cardlink { display: flex; flex-direction: column; }
+.photo { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: linear-gradient(180deg, var(--p1, #DCE7F0), var(--p2, #F3F7FA)); overflow: hidden; }
+.photo img.real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo svg.car { position: absolute; left: 6%; width: 88%; bottom: 14%; height: auto; }
+.photo .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: rgba(255,255,255,.55); }
+.badge { position: absolute; left: 12px; bottom: 12px; background: rgba(20,33,28,.82); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.badge.sold { background: var(--danger); }
+.fav { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #3b4a44; z-index: 2; }
+.fav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.fav[aria-pressed="true"] { color: #E5383B; }
+.fav[aria-pressed="true"] svg { fill: currentColor; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+.prices { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.som { background: var(--brand); color: var(--brand-ink); font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.usd { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; border-left: 2px solid var(--line); padding-left: 10px; }
+.monthly { align-self: flex-start; background: var(--good-bg); color: var(--good); font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.monthly span { font-weight: 600; color: var(--muted); margin-left: 6px; }
+.title { margin: 6px 0 0; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.specs { margin: 0; color: var(--muted); font-size: 14px; }
+.city { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+.city svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 44px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); }
+.empty b { display: block; color: var(--fg); font-size: 18px; margin-bottom: 4px; }
+.empty .btn { margin-top: 14px; }
+.note { margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+.demo { background: var(--chip); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); margin: 12px 0; }
+
+/* car page */
+.gallery { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.slide .photo { border-radius: 0; }
+.gnav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #14211C; display: grid; place-items: center; }
+.gnav.l { left: 8px; } .gnav.r { right: 8px; }
+.gnav svg { width: 20px; height: 20px; }
+.cols { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+@media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
+.panel h3 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.bigprice { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.bigprice .a { font-size: 28px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bigprice .b { font-size: 18px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+dl.tbl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 16px; }
+dl.tbl dt, dl.tbl dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+dl.tbl dt { color: var(--muted); }
+dl.tbl dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+.seller { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.seller b { display: block; font-size: 16px; }
+.seller small { color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.phonebox { font-weight: 800; font-size: 20px; text-align: center; padding: 10px; background: var(--chip); border-radius: 12px; user-select: all; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.calc label { display: flex; justify-content: space-between; font-weight: 700; margin-top: 10px; }
+.calc input[type=range] { width: 100%; accent-color: var(--accent); }
+.calc .out { margin-top: 12px; background: var(--good-bg); color: var(--good); border-radius: 12px; padding: 12px; font-weight: 800; font-size: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.calc .out small { display: block; font-weight: 600; font-size: 12px; color: var(--muted); }
+
+/* forms */
+.form { display: flex; flex-direction: column; gap: 12px; }
+.f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .f2.stackm { grid-template-columns: 1fr; } }
+.lbl { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.err { color: var(--danger); background: var(--danger-bg); border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--chip); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+.seg button { border: 0; background: transparent; height: 42px; border-radius: 11px; font-weight: 800; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.thumb { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb button { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 16px; line-height: 1; }
+.addph { width: 84px; height: 84px; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.addph input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.addph:focus-within { outline: 3px solid var(--accent); }
+
+/* chats */
+.convlist { display: flex; flex-direction: column; gap: 8px; }
+.conv { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; min-width: 0; }
+.conv .m { flex: 1; min-width: 0; }
+.conv .m b, .conv .m small, .conv .m p { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv .m small { color: var(--muted); }
+.conv .m p { margin: 2px 0 0; color: var(--fg); }
+.conv .r { text-align: right; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex: none; }
+.unread { background: var(--accent); color: var(--accent-ink); font-weight: 800; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 6px; font-size: 12px; }
+.thread { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 16px; }
+.msg { max-width: 82%; padding: 9px 12px; border-radius: 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.me { align-self: flex-end; background: var(--bubble-me); color: var(--bubble-me-ink, #fff); border-bottom-right-radius: 4px; }
+.msg.they { align-self: flex-start; background: var(--bubble-they); border-bottom-left-radius: 4px; }
+.msg small { display: block; font-size: 11px; opacity: .7; margin-top: 2px; }
+.sendbar { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; background: var(--bg); padding: 8px 0; }
+.sendbar .input { flex: 1; }
+.minicar { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; min-width: 0; }
+.minicar .photo { width: 72px; aspect-ratio: 4/3; border-radius: 10px; flex: none; }
+.minicar div { min-width: 0; }
+.minicar b, .minicar small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.minicar small { color: var(--muted); }
+
+/* cabinet */
+.pcard { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.pcard b { font-size: 20px; display: block; }
+.pcard small { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); }
+.adrow { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; margin-bottom: 10px; min-width: 0; }
+.adrow .photo { width: 96px; border-radius: 10px; flex: none; align-self: flex-start; }
+.adrow .m { flex: 1; min-width: 0; }
+.adrow .m b { display: block; overflow-wrap: anywhere; }
+.adrow .m small { color: var(--muted); display: block; }
+.adrow .actions { margin-top: 8px; }
+.sect { margin: 22px 0 10px; font-size: 18px; font-weight: 800; }
+
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+.tabs .in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; font-size: 12px; font-weight: 600; color: var(--muted); min-height: 52px; }
+.tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.tab[aria-current="page"] { color: var(--brand); }
+:root[data-theme="dark"] .tab[aria-current="page"] { color: #5FD4B1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab[aria-current="page"] { color: #5FD4B1; } }
+.tab.sell .plus { width: 44px; height: 44px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; margin-top: -14px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.tab.sell .plus svg { stroke-width: 2.6; width: 24px; height: 24px; }
+.tab.sell { color: var(--fg); }
+.tab .dotb { position: absolute; top: 2px; left: calc(50% + 8px); background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 4px; }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: #14211C; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 40; max-width: calc(100% - 32px); text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s ease; } .card:hover { transform: translateY(-2px); } .slides { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 240 100">
+    <path d="M14 70c0-8 3-13 10-15l28-8c10-12 24-22 44-23h38c22 0 36 9 50 22l32 8c12 3 16 8 16 17v9c0 3-2 5-5 5h-14a24 24 0 0 0-48 0H97a24 24 0 0 0-48 0H19c-3 0-5-2-5-5z" fill="var(--c)"/>
+    <path d="M70 47c8-9 18-17 32-18h20v18zM132 29h14c14 1 24 8 34 18h-48z" fill="rgba(255,255,255,.55)"/>
+    <circle cx="73" cy="80" r="17" fill="#1b2420"/><circle cx="73" cy="80" r="8" fill="#c8d0cc"/>
+    <circle cx="188" cy="80" r="17" fill="#1b2420"/><circle cx="188" cy="80" r="8" fill="#c8d0cc"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Askar Avto, на главную">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FF6B3D"/><path d="M8 28c4-10 9-16 12-16s8 6 12 16" fill="none" stroke="#1B0A04" stroke-width="3.2" stroke-linecap="round"/><path d="M20 14v14" stroke="#1B0A04" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="3 4"/></svg>
+      <span>Askar<b>Avto</b></span>
+    </a>
+    <div class="topr">
+      <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button>
+      <a class="userchip" id="userLink" href="#login">Войти</a>
+    </div>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<nav class="tabs" aria-label="Навигация">
+  <div class="in">
+    <a class="tab" id="tab-home" href="#home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg>Главная</a>
+    <a class="tab" id="tab-favs" href="#favs"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>Избранное</a>
+    <a class="tab sell" id="tab-sell" href="#sell"><span class="plus"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Продать</a>
+    <a class="tab" id="tab-chats" href="#chats"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Чаты<span class="dotb" id="chatBadge" hidden>0</span></a>
+    <a class="tab" id="tab-profile" href="#profile"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.8-4 3.600-6 7-6s6.200 2 7 6"/></svg>Кабинет</a>
+  </div>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var RATE = 87.5;
+  var DAY = 86400000;
+  var CITIES = ["Бишкек", "Ош", "Джалал-Абад", "Каракол", "Токмок", "Нарын", "Талас", "Баткен"];
+  var BRANDS = ["Toyota", "Honda", "Mercedes-Benz", "BMW", "Audi", "Lexus", "Hyundai", "Kia", "Chevrolet", "Daewoo", "Nissan", "Mazda", "Subaru", "Volkswagen", "Ford", "Lada", "BYD", "Geely", "Chery", "Haval", "Zeekr", "Changan"];
+  var CHINA = ["BYD", "Geely", "Chery", "Haval", "Zeekr", "Changan"];
+  var BODIES = ["седан", "хэтчбек", "универсал", "внедорожник", "минивэн", "купе", "пикап"];
+  var TRANS = ["автомат", "механика", "вариатор", "робот"];
+  var FUELS = ["бензин", "дизель", "газ", "гибрид", "электро"];
+  var COLORS = ["#9AA3AB", "#C9362F", "#2B3238", "#E6E9EC", "#1E6F8C", "#6D7F52", "#D9A12B"];
+
+  /* ---------- storage (browser only) ---------- */
+  var mem = {};
+  function load(k, d) {
+    if (k in mem) return mem[k];
+    var v = d;
+    try { var raw = localStorage.getItem("askar." + k); if (raw) v = JSON.parse(raw); } catch (e) {}
+    mem[k] = v; return v;
+  }
+  function save(k, v) {
+    mem[k] = v;
+    try { localStorage.setItem("askar." + k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+
+  var users = load("users", []);
+  var ads = load("ads", []);
+  var chats = load("chats", []);
+  var session = load("session", null);
+  var favsAll = load("favs", {});
+  var views = load("views", {});
+
+  /* ---------- seed data (demo) ---------- */
+  var DEMO_SELLERS = {
+    "demo-1": { name: "Азамат", phone: "996555000001", since: 2021 },
+    "demo-2": { name: "Бермет", phone: "996555000002", since: 2022 },
+    "demo-3": { name: "Эркин", phone: "996555000003", since: 2019 },
+    "demo-4": { name: "Авто-салон «Манас»", phone: "996555000004", since: 2020 },
+    "demo-5": { name: "Нурлан", phone: "996555000005", since: 2023 }
+  };
+  var NOW0 = Date.now();
+  var SEED = [
+    { id: "s1", ownerId: "demo-1", brand: "Toyota", model: "RAV4 V (XA50) 2.5 hybrid 4WD", year: 2020, km: 101000, eng: "2.5", fuel: "гибрид", trans: "вариатор", body: "внедорожник", city: "Бишкек", usd: 26000, color: "#9AA3AB", tag: "В наличии", age: 0.2, desc: "Один хозяин в Кыргызстане, обслуживание у официалов. Зимняя резина в комплекте, салон без пятен, ключей два. Торг при осмотре." },
+    { id: "s2", ownerId: "demo-2", brand: "Honda", model: "Fit 1.5 hybrid", year: 2016, km: 98000, eng: "1.5", fuel: "гибрид", trans: "вариатор", body: "хэтчбек", city: "Бишкек", usd: 9800, color: "#C9362F", tag: "Срочно", age: 1, desc: "Экономичная городская машина, расход около 5 л. Кузов без крашей, подвеска в порядке. Срочная продажа." },
+    { id: "s3", ownerId: "demo-3", brand: "Mercedes-Benz", model: "E 220 d (W213)", year: 2018, km: 142000, eng: "2.0", fuel: "дизель", trans: "автомат", body: "седан", city: "Ош", usd: 29500, color: "#2B3238", tag: "Проверено", age: 2, desc: "Полная сервисная история, не такси. Пневмоподвеска, панорама, камеры. Возможен осмотр на СТО." },
+    { id: "s4", ownerId: "demo-4", brand: "Chevrolet", model: "Cobalt 1.5 AT", year: 2022, km: 34000, eng: "1.5", fuel: "бензин", trans: "автомат", body: "седан", city: "Бишкек", usd: 11200, color: "#E6E9EC", tag: "В наличии", age: 3, desc: "Машина из салона, гарантия на ходовую. Возможна рассрочка и обмен по системе trade-in." },
+    { id: "s5", ownerId: "demo-4", brand: "BYD", model: "Song Plus DM-i 1.5 plug-in", year: 2023, km: 18000, eng: "1.5", fuel: "гибрид", trans: "робот", body: "внедорожник", city: "Бишкек", usd: 23900, color: "#1E6F8C", tag: "Из Китая", age: 4, desc: "Подзаряжаемый гибрид, запас хода до 1000 км. Пригнан из Китая, растаможен, документы в порядке." },
+    { id: "s6", ownerId: "demo-5", brand: "Lexus", model: "RX 350 AWD", year: 2014, km: 187000, eng: "3.5", fuel: "бензин", trans: "автомат", body: "внедорожник", city: "Джалал-Абад", usd: 21500, color: "#3F454B", tag: "Торг", age: 6, desc: "Надёжный полноприводный кроссовер, двигатель и коробка без нареканий. Кожаный салон, люк, подогревы." },
+    { id: "s7", ownerId: "demo-4", brand: "Geely", model: "Monjaro 2.0 turbo AT 4WD", year: 2023, km: 26000, eng: "2.0", fuel: "бензин", trans: "автомат", body: "внедорожник", city: "Бишкек", usd: 31900, color: "#6D7F52", tag: "Из Китая", age: 8, desc: "Топовая комплектация, панорамная крыша, адаптивный круиз, камеры 360. Один владелец." },
+    { id: "s8", ownerId: "demo-1", brand: "Hyundai", model: "Sonata 2.0 LPG", year: 2013, km: 211000, eng: "2.0", fuel: "газ", trans: "автомат", body: "седан", city: "Каракол", usd: 8700, color: "#D9A12B", tag: "Торг", age: 10, desc: "Газ-бензин, расход низкий. Кузов ровный, салон чистый. Продаю из-за покупки новой машины." }
+  ];
+  SEED.forEach(function (c) { c.created = NOW0 - c.age * DAY; c.photos = []; c.status = "active"; c.seed = true; });
+
+  /* ---------- helpers ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt(n) { return Math.round(n).toLocaleString("ru-RU"); }
+  function plural(n) { var m = n % 10, h = n % 100; if (m === 1 && h !== 11) return n + " предложение"; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return n + " предложения"; return n + " предложений"; }
+  function normPhone(p) {
+    var d = String(p || "").replace(/\D/g, "");
+    if (d.length === 10 && d[0] === "0") d = "996" + d.slice(1);
+    else if (d.length === 9) d = "996" + d;
+    return d;
+  }
+  function showPhone(d) { return d.length === 12 ? "+" + d.slice(0, 3) + " " + d.slice(3, 6) + " " + d.slice(6, 8) + "-" + d.slice(8, 10) + "-" + d.slice(10) : "+" + d; }
+  function ago(t) {
+    var d = Math.floor((Date.now() - t) / DAY);
+    if (d <= 0) return "сегодня"; if (d === 1) return "вчера"; if (d < 7) return d + " дн. назад";
+    if (d < 30) return Math.floor(d / 7) + " нед. назад"; return Math.floor(d / 30) + " мес. назад";
+  }
+  function hhmm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function toastMsg(t) {
+    var el = $("#toast"); el.textContent = t; el.hidden = false;
+    clearTimeout(toastMsg.t); toastMsg.t = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+  function copy(t) {
+    try { navigator.clipboard.writeText(t).then(function () { toastMsg("Скопировано"); }, function () { toastMsg("Не удалось скопировать"); }); }
+    catch (e) { toastMsg("Не удалось скопировать"); }
+  }
+  function sha(s) {
+    try {
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) {
+          return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+        });
+      }
+    } catch (e) {}
+    var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return Promise.resolve("w" + h);
+  }
+  function readPhoto(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 900 / Math.max(img.width, img.height));
+          var c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", 0.72));
+        };
+        img.onerror = rej; img.src = fr.result;
+      };
+      fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- domain ---------- */
+  function me() { return session ? users.filter(function (u) { return u.id === session; })[0] || null : null; }
+  function allCars() { return SEED.concat(ads); }
+  function carById(id) { return allCars().filter(function (c) { return c.id === id; })[0]; }
+  function isChina(c) { return CHINA.indexOf(c.brand) >= 0; }
+  function title(c) { return c.brand + " " + c.model; }
+  function sellerOf(c) {
+    if (DEMO_SELLERS[c.ownerId]) { var d = DEMO_SELLERS[c.ownerId]; return { id: c.ownerId, name: d.name, phone: d.phone, since: d.since, demo: true }; }
+    var u = users.filter(function (x) { return x.id === c.ownerId; })[0];
+    return u ? { id: u.id, name: u.name, phone: u.phone, since: new Date(u.created).getFullYear(), demo: false } : { id: c.ownerId, name: "Продавец", phone: "", since: "", demo: false };
+  }
+  function nameOf(id) {
+    if (DEMO_SELLERS[id]) return DEMO_SELLERS[id].name;
+    var u = users.filter(function (x) { return x.id === id; })[0]; return u ? u.name : "Пользователь";
+  }
+  function favKey() { return session || "guest"; }
+  function favList() { return favsAll[favKey()] || []; }
+  function isFav(id) { return favList().indexOf(id) >= 0; }
+  function toggleFav(id) {
+    var l = favList().slice(), i = l.indexOf(id);
+    if (i < 0) l.push(id); else l.splice(i, 1);
+    favsAll[favKey()] = l; save("favs", favsAll); return i < 0;
+  }
+  function monthly(usd) { return (usd * RATE) / 48; }
+  function badgeOf(c) { if (c.status === "sold") return { t: "Продано", sold: true }; return { t: c.tag || (Date.now() - c.created < 3 * DAY ? "Новое" : ""), sold: false }; }
+  function myChats() { var m = me(); return m ? chats.filter(function (c) { return c.buyerId === m.id || c.sellerId === m.id; }) : []; }
+  function unreadTotal() { var m = me(); if (!m) return 0; return myChats().reduce(function (s, c) { return s + ((c.unread && c.unread[m.id]) || 0); }, 0); }
+
+  /* ---------- views ---------- */
+  var ICON = {
+    heart: '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'
+  };
+  function photoHTML(c, idx) {
+    var p = c.photos && c.photos[idx || 0];
+    var shade = COLORS.indexOf(c.color) % 3;
+    var bg = [["#DCE7F0", "#F3F7FA"], ["#E5EBD9", "#F6F9F0"], ["#F3E3DC", "#FBF4F0"]][shade < 0 ? 0 : shade];
+    if (p) return '<div class="photo"><img class="real" src="' + esc(p) + '" alt="' + esc(title(c)) + '"></div>';
+    return '<div class="photo" style="--p1:' + bg[0] + ';--p2:' + bg[1] + ';--c:' + esc(c.color || "#9AA3AB") + '"><div class="ground"></div><svg class="car" viewBox="0 0 240 100" role="img" aria-label="' + esc(title(c)) + '"><use href="#car"/></svg></div>';
+  }
+  function specLine(c) { return c.year + " · " + fmt(c.km) + " km · " + c.eng + " " + c.fuel + " · " + c.trans + " · " + c.body; }
+  function cardHTML(c) {
+    var som = c.usd * RATE, b = badgeOf(c), on = isFav(c.id);
+    return '<article class="card"><a class="cardlink" href="#car-' + esc(c.id) + '">' +
+      photoHTML(c).replace(/<\/div>$/, (b.t ? '<span class="badge' + (b.sold ? " sold" : "") + '">' + esc(b.t) + "</span>" : "") + "</div>") +
+      '<div class="body"><div class="prices"><span class="som">' + fmt(som) + ' с</span><span class="usd">' + fmt(c.usd) + ' $</span></div>' +
+      '<div class="monthly">от ' + fmt(monthly(c.usd)) + ' с<span>в месяц</span></div>' +
+      '<h3 class="title">' + esc(title(c)) + '</h3><p class="specs">' + esc(specLine(c)) + '</p>' +
+      '<p class="city">' + ICON.pin + esc(c.city) + "</p></div></a>" +
+      '<button class="fav" data-act="fav" data-id="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Убрать из избранного" : "В избранное") + '">' + ICON.heart + "</button></article>";
+  }
+  function opts(list, val, ph) {
+    return (ph ? '<option value="">' + esc(ph) + "</option>" : "") + list.map(function (x) {
+      var v = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x;
+      return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? " selected" : "") + ">" + esc(l) + "</option>";
+    }).join("");
+  }
+
+  var F = { q: "", brand: "", max: "", year: "", body: "", trans: "", city: "", fuel: "", sort: "new", chips: {} };
+  function filtered() {
+    var q = F.q.trim().toLowerCase();
+    var out = allCars().filter(function (c) {
+      if (c.status === "sold") return false;
+      if (q && (title(c) + " " + c.year).toLowerCase().indexOf(q) < 0) return false;
+      if (F.brand && c.brand !== F.brand) return false;
+      if (F.max && c.usd > +F.max) return false;
+      if (F.year && c.year < +F.year) return false;
+      if (F.body && c.body !== F.body) return false;
+      if (F.trans && c.trans !== F.trans) return false;
+      if (F.city && c.city !== F.city) return false;
+      if (F.fuel && c.fuel !== F.fuel) return false;
+      if (F.chips.china && !isChina(c)) return false;
+      if (F.chips.hybrid && c.fuel !== "гибрид") return false;
+      if (F.chips.fresh && c.year < 2021) return false;
+      if (F.chips.cheap && c.usd > 12000) return false;
+      if (F.chips.inspect && c.tag !== "Проверено") return false;
+      return true;
+    });
+    out.sort(function (a, b) {
+      if (F.sort === "cheap") return a.usd - b.usd; if (F.sort === "exp") return b.usd - a.usd;
+      if (F.sort === "km") return a.km - b.km; return b.created - a.created;
+    });
+    return out;
+  }
+  function feedHTML(items) {
+    if (!items.length) return '<div class="empty"><b>Ничего не найдено</b>Попробуйте убрать часть фильтров или изменить запрос.<br><button class="btn ghost" data-act="resetf">Сбросить фильтры</button></div>';
+    return items.map(cardHTML).join("");
+  }
+  function updateFeed() { var it = filtered(); $("#count").textContent = plural(it.length); $("#feed").innerHTML = feedHTML(it); }
+
+  function viewHome() {
+    var years = []; for (var y = 2024; y >= 2005; y--) years.push(y);
+    var it = filtered();
+    return '<section class="promo"><div class="wrap"><div><h2>Продай старую, купи новую</h2><p>Подача объявления бесплатно</p></div><a class="tag" href="#sell">Продать</a></div></section>' +
+      '<main class="wrap"><section class="search" aria-label="Поиск автомобиля"><h1>Найти авто</h1>' +
+      '<label class="field" for="q">' + ICON.search + '<input id="q" data-f="q" type="search" placeholder="Марка или модель, например RAV4" autocomplete="off" value="' + esc(F.q) + '"></label>' +
+      '<div class="row"><select class="select" data-f="brand" aria-label="Марка">' + opts(BRANDS.slice().sort(), F.brand, "Все марки") + "</select>" +
+      '<select class="select" data-f="max" aria-label="Цена до">' + opts([["10000", "до 10 000 $"], ["20000", "до 20 000 $"], ["30000", "до 30 000 $"], ["50000", "до 50 000 $"]], F.max, "Любая цена") + "</select></div>" +
+      '<details class="more"' + (F.year || F.body || F.trans || F.city || F.fuel ? " open" : "") + "><summary>Ещё фильтры</summary>" +
+      '<div class="row"><select class="select" data-f="year" aria-label="Год от">' + opts(years.map(function (y) { return [y, "от " + y + " г."]; }), F.year, "Любой год") + "</select>" +
+      '<select class="select" data-f="body" aria-label="Кузов">' + opts(BODIES, F.body, "Любой кузов") + "</select></div>" +
+      '<div class="row"><select class="select" data-f="trans" aria-label="КПП">' + opts(TRANS, F.trans, "Любая КПП") + "</select>" +
+      '<select class="select" data-f="fuel" aria-label="Топливо">' + opts(FUELS, F.fuel, "Любое топливо") + "</select></div>" +
+      '<div class="row"><select class="select" data-f="city" aria-label="Город">' + opts(CITIES, F.city, "Все города") + "</select></div></details>" +
+      '<button class="btn big block" style="margin-top:12px" data-act="gofeed"><span id="count">' + plural(it.length) + "</span>" + ICON.search + "</button></section>" +
+      '<div class="chips" role="group" aria-label="Разделы">' + [["china", "Авто из Китая"], ["hybrid", "Гибриды"], ["fresh", "Свежие, от 2021 г."], ["cheap", "До 12 000 $"], ["inspect", "Проверенные"]].map(function (c) {
+        return '<button class="chip" data-act="chip" data-k="' + c[0] + '" aria-pressed="' + !!F.chips[c[0]] + '"><span class="dot"></span>' + c[1] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="feedhead" id="feedTop"><h2>Новые объявления</h2><select class="sort" data-f="sort" aria-label="Сортировка">' + opts([["new", "Сначала новые"], ["cheap", "Сначала дешёвые"], ["exp", "Сначала дорогие"], ["km", "Меньший пробег"]], F.sort) + "</select></div>" +
+      '<div class="grid" id="feed">' + feedHTML(it) + "</div>" +
+      '<p class="note">Объявления с пометкой «пример» добавлены для демонстрации, цены и продавцы вымышленные. Курс для пересчёта: 87,5 сома за 1 $.</p></main>';
+  }
+
+  function viewFavs() {
+    var items = favList().map(carById).filter(Boolean);
+    return '<main class="wrap page"><h1 class="h1">Избранное</h1>' + (items.length
+      ? '<div class="grid">' + items.map(cardHTML).join("") + "</div>"
+      : '<div class="empty"><b>Здесь пока пусто</b>Нажмите на сердце в объявлении, чтобы сохранить его.<br><a class="btn" href="#home">Смотреть объявления</a></div>') + "</main>";
+  }
+
+  function viewCar(id) {
+    var c = carById(id);
+    if (!c) return '<main class="wrap page"><div class="empty"><b>Объявление не найдено</b>Возможно, оно удалено.<br><a class="btn" href="#home">На главную</a></div></main>';
+    if (!sessionStorageSeen[id]) { sessionStorageSeen[id] = 1; views[id] = (views[id] || (c.seed ? 40 + Math.floor(c.age * 9) : 0)) + 1; save("views", views); }
+    var s = sellerOf(c), m = me(), mine = m && m.id === c.ownerId, on = isFav(c.id);
+    var n = Math.max(1, (c.photos || []).length);
+    var slides = ""; for (var i = 0; i < n; i++) slides += '<div class="slide">' + photoHTML(c, i) + "</div>";
+    var sim = allCars().filter(function (x) { return x.id !== c.id && x.status !== "sold" && (x.brand === c.brand || Math.abs(x.usd - c.usd) / c.usd < 0.3); }).slice(0, 3);
+    return '<main class="wrap page"><button class="back" data-act="back">' + ICON.back + "Назад</button>" +
+      '<div class="cols"><div class="stack">' +
+      '<div class="gallery"><div class="slides" id="slides">' + slides + "</div>" +
+      (n > 1 ? '<button class="gnav l" data-act="slide" data-d="-1" aria-label="Предыдущее фото">' + ICON.back + '</button><button class="gnav r" data-act="slide" data-d="1" aria-label="Следующее фото">' + ICON.next + "</button>" : "") + "</div>" +
+      '<div class="panel"><h1 class="h1" style="margin-top:0">' + esc(title(c)) + "</h1>" +
+      '<div class="bigprice"><span class="a">' + fmt(c.usd * RATE) + ' с</span><span class="b">' + fmt(c.usd) + " $</span></div>" +
+      (c.status === "sold" ? '<p class="err" style="margin-top:10px">Автомобиль продан</p>' : "") +
+      '<dl class="tbl" style="margin-top:12px"><dt>Год</dt><dd>' + c.year + "</dd><dt>Пробег</dt><dd>" + fmt(c.km) + " km</dd><dt>Двигатель</dt><dd>" + esc(c.eng) + " л, " + esc(c.fuel) + "</dd><dt>КПП</dt><dd>" + esc(c.trans) + "</dd><dt>Кузов</dt><dd>" + esc(c.body) + "</dd><dt>Город</dt><dd>" + esc(c.city) + "</dd><dt>Опубликовано</dt><dd>" + ago(c.created) + "</dd><dt>Просмотры</dt><dd>" + fmt(views[id] || 1) + "</dd></dl></div>" +
+      '<div class="panel"><h3>Описание</h3><div class="desc">' + esc(c.desc || "Продавец не добавил описание.") + "</div></div></div>" +
+      '<div class="stack"><div class="panel"><div class="seller"><span class="avatar lg">' + esc((s.name || "?").charAt(0).toUpperCase()) + '</span><div><b>' + esc(s.name) + "</b><small>На сайте с " + esc(s.since) + (s.demo ? " · пример" : "") + "</small></div></div>" +
+      '<div class="stack"><div id="phoneBox"><button class="btn brand block" data-act="phone" data-id="' + esc(c.id) + '">Показать телефон</button></div>' +
+      (mine ? '<a class="btn ghost block" href="#profile">Это ваше объявление</a>' : '<button class="btn block" data-act="msg" data-id="' + esc(c.id) + '">Написать продавцу</button>') +
+      '<div class="actions"><button class="btn ghost sm" data-act="fav" data-id="' + esc(c.id) + '" aria-pressed="' + on + '" style="flex:1">' + (on ? "В избранном" : "В избранное") + '</button><button class="btn ghost sm" data-act="share" style="flex:1">Поделиться</button><button class="btn ghost sm" data-act="report" style="flex:1">Пожаловаться</button></div></div></div>' +
+      '<div class="panel calc"><h3>Рассрочка</h3><label for="dp">Первый взнос <span id="dpv">30%</span></label><input id="dp" type="range" min="0" max="70" step="5" value="30" data-calc="' + c.usd + '">' +
+      '<label for="mo">Срок <span id="mov">36 мес.</span></label><input id="mo" type="range" min="12" max="60" step="6" value="36" data-calc="' + c.usd + '">' +
+      '<div class="out" id="calcOut"></div><p class="note" style="margin-top:8px">Расчёт ориентировочный, ставка 12% годовых. Точные условия уточняйте у продавца или в банке.</p></div></div></div>' +
+      (sim.length ? '<h2 class="sect">Похожие объявления</h2><div class="grid">' + sim.map(cardHTML).join("") + "</div>" : "") + "</main>";
+  }
+  var sessionStorageSeen = {};
+
+  function calcUpdate() {
+    var dp = $("#dp"), mo = $("#mo"), out = $("#calcOut"); if (!dp || !mo || !out) return;
+    var usd = +dp.dataset.calc, down = +dp.value / 100, n = +mo.value, r = 0.12 / 12;
+    var credit = usd * RATE * (1 - down), pay = credit * r / (1 - Math.pow(1 + r, -n));
+    $("#dpv").textContent = dp.value + "%"; $("#mov").textContent = n + " мес.";
+    out.innerHTML = fmt(pay) + ' с в месяц<small>первый взнос ' + fmt(usd * RATE * down) + " с</small>";
+  }
+
+  var authMode = "login", afterLogin = "profile", authErr = "";
+  function viewAuth() {
+    var reg = authMode === "reg";
+    return '<main class="wrap page" style="max-width:520px"><h1 class="h1">' + (reg ? "Регистрация" : "Вход") + "</h1>" +
+      '<div class="seg" role="group"><button data-act="authmode" data-m="login" aria-pressed="' + !reg + '">Войти</button><button data-act="authmode" data-m="reg" aria-pressed="' + reg + '">Регистрация</button></div>' +
+      '<form class="form panel" data-form="auth" novalidate>' + (authErr ? '<div class="err" role="alert">' + esc(authErr) + "</div>" : "") +
+      (reg ? '<div><label class="lbl" for="a-name">Имя</label><input class="input" id="a-name" autocomplete="name" placeholder="Аскар"></div>' : "") +
+      '<div><label class="lbl" for="a-phone">Телефон</label><input class="input" id="a-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0555 12 34 56"></div>' +
+      '<div><label class="lbl" for="a-pass">Пароль</label><input class="input" id="a-pass" type="password" autocomplete="' + (reg ? "new-password" : "current-password") + '" placeholder="Не короче 6 символов"></div>' +
+      (reg ? '<div><label class="lbl" for="a-city">Город</label><select class="select" id="a-city" style="width:100%;height:46px">' + opts(CITIES, "Бишкек") + "</select></div>" : "") +
+      '<button class="btn big block" type="submit">' + (reg ? "Создать аккаунт" : "Войти") + "</button></form>" +
+      '<p class="demo">Демо-режим: аккаунты, объявления и сообщения сохраняются только в этом браузере и не видны другим людям. Чтобы сайт работал для всех, нужно подключить сервер.</p></main>';
+  }
+
+  var draft = { photos: [], err: "" };
+  function viewSell() {
+    var years = []; for (var y = 2025; y >= 1995; y--) years.push(y);
+    var m = me();
+    return '<main class="wrap page" style="max-width:640px"><h1 class="h1">Подать объявление</h1><p class="sub">Бесплатно. Объявление сразу появится на главной.</p>' +
+      '<form class="form panel" data-form="sell" novalidate>' + (draft.err ? '<div class="err" role="alert">' + esc(draft.err) + "</div>" : "") +
+      '<div><span class="lbl">Фото (до 6)</span><div class="thumbs" id="thumbs">' + thumbsHTML() + "</div></div>" +
+      '<div class="f2 stackm"><div><label class="lbl" for="s-brand">Марка</label><input class="input" id="s-brand" list="brands" placeholder="Toyota" autocomplete="off"><datalist id="brands">' + BRANDS.map(function (b) { return '<option value="' + b + '">'; }).join("") + "</datalist></div>" +
+      '<div><label class="lbl" for="s-model">Модель</label><input class="input" id="s-model" placeholder="Camry 2.5"></div></div>' +
+      '<div class="f2"><div><label class="lbl" for="s-year">Год</label><select class="select" id="s-year" style="width:100%;height:46px">' + opts(years, 2018) + "</select></div>" +
+      '<div><label class="lbl" for="s-km">Пробег, км</label><input class="input" id="s-km" type="number" inputmode="numeric" min="0" placeholder="120000"></div></div>' +
+      '<div class="f2"><div><label class="lbl" for="s-eng">Объём, л</label><input class="input" id="s-eng" placeholder="2.5"></div>' +
+      '<div><label class="lbl" for="s-fuel">Топливо</label><select class="select" id="s-fuel" style="width:100%;height:46px">' + opts(FUELS, "бензин") + "</select></div></div>" +
+      '<div class="f2"><div><label class="lbl" for="s-trans">КПП</label><select class="select" id="s-trans" style="width:100%;height:46px">' + opts(TRANS, "автомат") + "</select></div>" +
+      '<div><label class="lbl" for="s-body">Кузов</label><select class="select" id="s-body" style="width:100%;height:46px">' + opts(BODIES, "седан") + "</select></div></div>" +
+      '<div class="f2"><div><label class="lbl" for="s-price">Цена, $</label><input class="input" id="s-price" type="number" inputmode="numeric" min="0" placeholder="15000"></div>' +
+      '<div><label class="lbl" for="s-city">Город</label><select class="select" id="s-city" style="width:100%;height:46px">' + opts(CITIES, m && m.city) + "</select></div></div>" +
+      '<div><label class="lbl" for="s-desc">Описание</label><textarea class="input" id="s-desc" placeholder="Состояние, комплектация, история обслуживания"></textarea></div>' +
+      '<button class="btn big block" type="submit">Разместить объявление</button></form></main>';
+  }
+  function thumbsHTML() {
+    return draft.photos.map(function (p, i) { return '<div class="thumb"><img src="' + esc(p) + '" alt="Фото ' + (i + 1) + '"><button type="button" data-act="rmphoto" data-i="' + i + '" aria-label="Удалить фото">×</button></div>'; }).join("") +
+      (draft.photos.length < 6 ? '<label class="addph" style="position:relative">+ Фото<input id="s-photos" type="file" accept="image/*" multiple></label>' : "");
+  }
+
+  function otherParty(conv, uid) { return uid === conv.buyerId ? conv.sellerId : conv.buyerId; }
+  function viewChats() {
+    var m = me(), list = myChats().slice().sort(function (a, b) { return lastT(b) - lastT(a); });
+    function lastT(c) { return c.msgs.length ? c.msgs[c.msgs.length - 1].t : 0; }
+    return '<main class="wrap page"><h1 class="h1">Сообщения</h1>' + (list.length ? '<div class="convlist">' + list.map(function (c) {
+      var car = carById(c.carId), o = otherParty(c, m.id), last = c.msgs[c.msgs.length - 1], un = (c.unread && c.unread[m.id]) || 0;
+      return '<a class="conv" href="#chat-' + esc(c.id) + '"><span class="avatar lg" style="width:48px;height:48px;font-size:20px">' + esc(nameOf(o).charAt(0).toUpperCase()) + '</span><span class="m"><b>' + esc(nameOf(o)) + "</b><small>" + esc(car ? title(car) : "Объявление удалено") + "</small><p>" + esc(last ? last.text : "Диалог пуст") + '</p></span><span class="r">' + (last ? hhmm(last.t) : "") + (un ? '<span class="unread">' + un + "</span>" : "") + "</span></a>";
+    }).join("") + "</div>" : '<div class="empty"><b>Сообщений пока нет</b>Откройте объявление и нажмите «Написать продавцу».<br><a class="btn" href="#home">Смотреть объявления</a></div>') + "</main>";
+  }
+  function viewChat(id) {
+    var m = me(), conv = chats.filter(function (c) { return c.id === id; })[0];
+    if (!conv || (conv.buyerId !== m.id && conv.sellerId !== m.id)) return '<main class="wrap page"><div class="empty"><b>Диалог не найден</b><a class="btn" href="#chats">К сообщениям</a></div></main>';
+    var car = carById(conv.carId), o = otherParty(conv, m.id);
+    if (conv.unread && conv.unread[m.id]) { conv.unread[m.id] = 0; save("chats", chats); }
+    return '<main class="wrap page" style="max-width:720px"><button class="back" data-act="back">' + ICON.back + esc(nameOf(o)) + "</button>" +
+      (car ? '<a class="minicar" href="#car-' + esc(car.id) + '">' + photoHTML(car) + "<div><b>" + esc(title(car)) + "</b><small>" + fmt(car.usd) + " $ · " + esc(car.city) + "</small></div></a>" : "") +
+      (DEMO_SELLERS[o] ? '<p class="demo">Демо: продавец отвечает автоматически, чтобы показать, как работает чат.</p>' : "") +
+      '<div class="thread" id="thread">' + (conv.msgs.length ? conv.msgs.map(function (x) {
+        return '<div class="msg ' + (x.from === m.id ? "me" : "they") + '">' + esc(x.text) + "<small>" + hhmm(x.t) + "</small></div>";
+      }).join("") : '<p class="sub" style="text-align:center">Напишите первое сообщение продавцу.</p>') + "</div>" +
+      '<form class="sendbar" data-form="send" data-id="' + esc(conv.id) + '"><input class="input" id="msgText" placeholder="Сообщение" autocomplete="off" maxlength="1000"><button class="btn" type="submit">Отправить</button></form></main>';
+  }
+
+  function viewProfile() {
+    var m = me(), mine = ads.filter(function (a) { return a.ownerId === m.id; });
+    return '<main class="wrap page" style="max-width:720px"><div class="pcard"><span class="avatar lg">' + esc(m.name.charAt(0).toUpperCase()) + '</span><div><b>' + esc(m.name) + "</b><small>" + esc(showPhone(m.phone)) + " · " + esc(m.city) + "</small></div></div>" +
+      '<div class="stats"><div class="stat"><b>' + mine.length + '</b><small>объявлений</small></div><div class="stat"><b>' + favList().length + '</b><small>в избранном</small></div><div class="stat"><b>' + myChats().length + '</b><small>диалогов</small></div></div>' +
+      '<div class="actions"><a class="btn" href="#sell">Подать объявление</a><a class="btn ghost" href="#favs">Избранное</a><a class="btn ghost" href="#chats">Сообщения</a></div>' +
+      '<h2 class="sect">Мои объявления</h2>' + (mine.length ? mine.slice().sort(function (a, b) { return b.created - a.created; }).map(function (c) {
+        return '<div class="adrow">' + photoHTML(c) + '<div class="m"><b>' + esc(title(c)) + "</b><small>" + fmt(c.usd) + " $ · " + c.year + " · " + (c.status === "sold" ? "продано" : "активно") + "</small><small>" + fmt(views[c.id] || 0) + " просмотров · " + ago(c.created) + '</small><div class="actions"><a class="btn ghost sm" href="#car-' + esc(c.id) + '">Открыть</a>' +
+          (c.status === "sold" ? '<button class="btn ghost sm" data-act="reopen" data-id="' + esc(c.id) + '">Вернуть</button>' : '<button class="btn ghost sm" data-act="bump" data-id="' + esc(c.id) + '">Поднять</button><button class="btn ghost sm" data-act="sold" data-id="' + esc(c.id) + '">Продано</button>') +
+          '<button class="btn danger sm" data-act="del" data-id="' + esc(c.id) + '">Удалить</button></div></div></div>';
+      }).join("") : '<div class="empty"><b>Объявлений пока нет</b>Подайте первое, это бесплатно.<br><a class="btn" href="#sell">Подать объявление</a></div>') +
+      '<h2 class="sect">Профиль</h2><form class="form panel" data-form="profile" novalidate><div><label class="lbl" for="p-name">Имя</label><input class="input" id="p-name" value="' + esc(m.name) + '"></div>' +
+      '<div><label class="lbl" for="p-city">Город</label><select class="select" id="p-city" style="width:100%;height:46px">' + opts(CITIES, m.city) + '</select></div><button class="btn brand" type="submit">Сохранить</button></form>' +
+      '<div class="actions" style="margin-top:14px"><button class="btn ghost" data-act="logout">Выйти из аккаунта</button></div>' +
+      '<p class="demo">Демо-режим: данные хранятся только в этом браузере. Если очистить данные сайта, аккаунт и объявления пропадут.</p></main>';
+  }
+
+  /* ---------- router ---------- */
+  var override = null;
+  function curRoute() { return override || (location.hash || "").slice(1) || "home"; }
+  function go(r) {
+    if (("#" + r) === location.hash) { override = null; render(); return; }
+    override = null;
+    try { location.hash = r; } catch (e) {}
+    if (location.hash !== "#" + r) { override = r; render(); }
+  }
+  window.addEventListener("hashchange", function () { override = null; render(); });
+
+  var PROTECTED = /^(sell|chats|profile|chat-.+)$/;
+  function render(keep) {
+    var r = curRoute(), app = $("#app"), m = me(), html;
+    if (r === "login" && m) { r = "profile"; }
+    if (PROTECTED.test(r) && !m) { afterLogin = r; authMode = "login"; authErr = ""; r = "login"; }
+    var mm;
+    if (r === "home") html = viewHome();
+    else if (r === "favs") html = viewFavs();
+    else if (r === "login") html = viewAuth();
+    else if (r === "sell") html = viewSell();
+    else if (r === "chats") html = viewChats();
+    else if (r === "profile") html = viewProfile();
+    else if ((mm = r.match(/^car-(.+)$/))) html = viewCar(mm[1]);
+    else if ((mm = r.match(/^chat-(.+)$/))) html = viewChat(mm[1]);
+    else html = '<main class="wrap page"><div class="empty"><b>Страница не найдена</b><a class="btn" href="#home">На главную</a></div></main>';
+    app.innerHTML = html;
+    if (!keep) window.scrollTo(0, 0);
+    chrome(r);
+    if (/^car-/.test(r)) calcUpdate();
+    if (/^chat-/.test(r)) { var t = $("#thread"); if (t) { var last = t.lastElementChild; if (last) last.scrollIntoView({ block: "end" }); } }
+  }
+  function chrome(r) {
+    var m = me(), u = $("#userLink");
+    if (m) { u.setAttribute("href", "#profile"); u.innerHTML = '<span class="avatar">' + esc(m.name.charAt(0).toUpperCase()) + "</span><span>" + esc(m.name) + "</span>"; }
+    else { u.setAttribute("href", "#login"); u.textContent = "Войти"; }
+    var map = { "tab-home": /^(home|car-.+)$/, "tab-favs": /^favs$/, "tab-sell": /^sell$/, "tab-chats": /^(chats|chat-.+)$/, "tab-profile": /^(profile|login)$/ };
+    Object.keys(map).forEach(function (id) { var el = $("#" + id); if (map[id].test(r)) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); });
+    var n = unreadTotal(), b = $("#chatBadge"); b.hidden = !n; b.textContent = n > 99 ? "99+" : n;
+  }
+
+  /* ---------- actions ---------- */
+  var REPLIES = [
+    [/торг|скидк|цен|дешев/, "Небольшой торг при осмотре возможен. Когда вам удобно приехать?"],
+    [/обмен/, "Обмен рассматриваю, но только на авто не старше 2015 года. Что предлагаете?"],
+    [/осмотр|посмотр|приех|встрет/, "Да, можно посмотреть в любой день после 10:00. Адрес и время уточним по телефону."],
+    [/документ|дтп|краш|окрас|битый|пробег/, "Документы в порядке, кузов и пробег покажу при встрече. Можно проверить на СТО."],
+    [/привет|здравств|добр|салам/, "Здравствуйте! Машина ещё продаётся. Что вас интересует?"]
+  ];
+  function autoReply(convId, text) {
+    var conv = chats.filter(function (c) { return c.id === convId; })[0]; if (!conv) return;
+    var low = text.toLowerCase(), reply = "Спасибо за интерес! Машина ещё продаётся. Что вас интересует?";
+    for (var i = 0; i < REPLIES.length; i++) if (REPLIES[i][0].test(low)) { reply = REPLIES[i][1]; break; }
+    setTimeout(function () {
+      conv.msgs.push({ from: conv.sellerId, text: reply, t: Date.now() });
+      var m = me(), viewing = curRoute() === "chat-" + convId && m && m.id === conv.buyerId;
+      conv.unread = conv.unread || {};
+      if (!viewing) conv.unread[conv.buyerId] = (conv.unread[conv.buyerId] || 0) + 1;
+      save("chats", chats);
+      if (viewing) render(true); else chrome(curRoute());
+    }, 1300);
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-act]"); if (!a) return;
+    var act = a.dataset.act, id = a.dataset.id, m = me(), c;
+    if (act === "fav") {
+      var on = toggleFav(id);
+      if (on) toastMsg("Добавлено в избранное");
+      if (/^favs$/.test(curRoute())) { render(true); return; }
+      $$('[data-act="fav"][data-id="' + id + '"]').forEach(function (b) {
+        b.setAttribute("aria-pressed", on);
+        if (b.classList.contains("btn")) b.textContent = on ? "В избранном" : "В избранное"; else b.setAttribute("aria-label", on ? "Убрать из избранного" : "В избранное");
+      });
+    } else if (act === "chip") { F.chips[a.dataset.k] = !F.chips[a.dataset.k]; a.setAttribute("aria-pressed", !!F.chips[a.dataset.k]); updateFeed(); }
+    else if (act === "resetf") { F = { q: "", brand: "", max: "", year: "", body: "", trans: "", city: "", fuel: "", sort: "new", chips: {} }; render(true); }
+    else if (act === "gofeed") { var t = $("#feedTop"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (act === "back") { if (history.length > 1) history.back(); else go("home"); }
+    else if (act === "slide") { var s = $("#slides"); if (s) s.scrollBy({ left: +a.dataset.d * s.clientWidth, behavior: "smooth" }); }
+    else if (act === "share") { copy(location.href); }
+    else if (act === "report") { toastMsg("Спасибо, жалоба отправлена модератору (демо)"); }
+    else if (act === "phone") {
+      c = carById(id); var s2 = c && sellerOf(c);
+      $("#phoneBox").innerHTML = s2 && s2.phone ? '<div class="phonebox">' + esc(showPhone(s2.phone)) + '</div><div class="actions" style="margin-top:8px"><a class="btn ghost sm" href="tel:+' + esc(s2.phone) + '" style="flex:1">Позвонить</a><button class="btn ghost sm" data-act="copyph" data-p="' + esc(showPhone(s2.phone)) + '" style="flex:1">Скопировать</button></div>' : '<div class="phonebox">Номер не указан</div>';
+    }
+    else if (act === "copyph") { copy(a.dataset.p); }
+    else if (act === "msg") {
+      c = carById(id); if (!c) return;
+      if (!m) { afterLogin = "car-" + id; authMode = "login"; authErr = ""; toastMsg("Войдите, чтобы написать продавцу"); go("login"); return; }
+      if (c.ownerId === m.id) { toastMsg("Это ваше объявление"); return; }
+      var conv = chats.filter(function (x) { return x.carId === id && x.buyerId === m.id; })[0];
+      if (!conv) { conv = { id: "c" + Date.now(), carId: id, buyerId: m.id, sellerId: c.ownerId, msgs: [], unread: {} }; chats.push(conv); save("chats", chats); }
+      go("chat-" + conv.id);
+    }
+    else if (act === "authmode") { authMode = a.dataset.m; authErr = ""; render(true); }
+    else if (act === "logout") { session = null; save("session", null); toastMsg("Вы вышли из аккаунта"); go("home"); }
+    else if (act === "rmphoto") { draft.photos.splice(+a.dataset.i, 1); $("#thumbs").innerHTML = thumbsHTML(); }
+    else if (act === "bump") { c = carById(id); if (c) { c.created = Date.now(); save("ads", ads); toastMsg("Объявление поднято наверх"); render(true); } }
+    else if (act === "sold") { c = carById(id); if (c) { c.status = "sold"; save("ads", ads); toastMsg("Отмечено как проданное"); render(true); } }
+    else if (act === "reopen") { c = carById(id); if (c) { c.status = "active"; save("ads", ads); render(true); } }
+    else if (act === "del") {
+      if (!a.classList.contains("armed")) { a.classList.add("armed"); a.textContent = "Точно удалить?"; return; }
+      ads = ads.filter(function (x) { return x.id !== id; }); mem.ads = ads; save("ads", ads); toastMsg("Объявление удалено"); render(true);
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.dataset && t.dataset.f) { F[t.dataset.f] = t.value; if (t.dataset.f !== "q" || true) updateFeed(); }
+    else if (t.dataset && t.dataset.calc) calcUpdate();
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.id === "s-photos") {
+      var files = Array.prototype.slice.call(t.files || []).slice(0, 6 - draft.photos.length);
+      Promise.all(files.map(readPhoto)).then(function (arr) {
+        draft.photos = draft.photos.concat(arr).slice(0, 6); $("#thumbs").innerHTML = thumbsHTML();
+      }, function () { toastMsg("Не удалось загрузить фото"); });
+    }
+  });
+
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest("form[data-form]"); if (!f) return;
+    e.preventDefault();
+    var kind = f.dataset.form;
+    if (kind === "auth") {
+      var reg = authMode === "reg", phone = normPhone($("#a-phone").value), pass = $("#a-pass").value, name = reg ? $("#a-name").value.trim() : "";
+      if (phone.length < 11) { authErr = "Введите номер телефона, например 0555 12 34 56."; render(true); return; }
+      if (pass.length < 6) { authErr = "Пароль должен быть не короче 6 символов."; render(true); return; }
+      if (reg && name.length < 2) { authErr = "Введите имя."; render(true); return; }
+      var existing = users.filter(function (u) { return u.phone === phone; })[0];
+      if (reg) {
+        if (existing) { authErr = "Этот номер уже зарегистрирован. Войдите."; render(true); return; }
+        var salt = Math.random().toString(36).slice(2);
+        sha(salt + pass).then(function (h) {
+          var u = { id: "u" + Date.now(), name: name, phone: phone, city: $("#a-city").value, salt: salt, hash: h, created: Date.now() };
+          users.push(u); save("users", users); finishLogin(u);
+        });
+      } else {
+        if (!existing) { authErr = "Аккаунт с таким номером не найден. Зарегистрируйтесь."; render(true); return; }
+        sha(existing.salt + pass).then(function (h) {
+          if (h !== existing.hash) { authErr = "Неверный пароль."; render(true); return; }
+          finishLogin(existing);
+        });
+      }
+    } else if (kind === "sell") {
+      var v = function (id) { return ($("#" + id).value || "").trim(); }, m = me();
+      var brand = v("s-brand"), model = v("s-model"), km = +v("s-km"), price = +v("s-price"), eng = v("s-eng");
+      var err = "";
+      if (!brand) err = "Укажите марку."; else if (!model) err = "Укажите модель."; else if (!(price > 0)) err = "Укажите цену в долларах."; else if (!(km >= 0) || v("s-km") === "") err = "Укажите пробег.";
+      if (err) { draft.err = err; var keep = { b: brand, m: model, k: v("s-km"), p: v("s-price"), e: eng, d: v("s-desc") }; render(true); $("#s-brand").value = keep.b; $("#s-model").value = keep.m; $("#s-km").value = keep.k; $("#s-price").value = keep.p; $("#s-eng").value = keep.e; $("#s-desc").value = keep.d; window.scrollTo(0, 0); return; }
+      var ad = { id: "a" + Date.now(), ownerId: m.id, brand: brand, model: model, year: +v("s-year"), km: km, eng: eng || "—", fuel: v("s-fuel"), trans: v("s-trans"), body: v("s-body"), city: v("s-city"), usd: Math.round(price), color: COLORS[Math.floor(Math.random() * COLORS.length)], desc: v("s-desc"), created: Date.now(), status: "active", photos: draft.photos.slice() };
+      ads.push(ad);
+      if (!save("ads", ads)) { ads.pop(); draft.err = "Не хватает места в браузере. Удалите часть фото или старые объявления."; render(true); return; }
+      draft = { photos: [], err: "" }; toastMsg("Объявление размещено"); go("car-" + ad.id);
+    } else if (kind === "send") {
+      var inp = $("#msgText"), text = inp.value.trim(); if (!text) return;
+      var conv2 = chats.filter(function (c) { return c.id === f.dataset.id; })[0], me2 = me(); if (!conv2) return;
+      conv2.msgs.push({ from: me2.id, text: text, t: Date.now() });
+      var o = otherParty(conv2, me2.id); conv2.unread = conv2.unread || {}; conv2.unread[o] = (conv2.unread[o] || 0) + 1;
+      save("chats", chats); render(true);
+      var i2 = $("#msgText"); if (i2) i2.focus();
+      if (DEMO_SELLERS[o]) autoReply(conv2.id, text);
+    } else if (kind === "profile") {
+      var m3 = me(), nm = $("#p-name").value.trim();
+      if (nm.length < 2) { toastMsg("Введите имя"); return; }
+      m3.name = nm; m3.city = $("#p-city").value; save("users", users); toastMsg("Профиль сохранён"); render(true);
+    }
+  });
+  function finishLogin(u) {
+    session = u.id; save("session", session);
+    var g = favsAll.guest || [];
+    if (g.length) { var l = favsAll[u.id] || []; g.forEach(function (x) { if (l.indexOf(x) < 0) l.push(x); }); favsAll[u.id] = l; delete favsAll.guest; save("favs", favsAll); }
+    authErr = ""; authMode = "login"; toastMsg("Добро пожаловать, " + u.name + "!");
+    var next = afterLogin || "profile"; afterLogin = "profile"; go(next);
+  }
+
+  /* theme */
+  $("#themeBtn").addEventListener("click", function () {
+    var root = document.documentElement, cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var nx = cur === "dark" ? "light" : "dark"; root.setAttribute("data-theme", nx); save("theme", nx);
+  });
+  var th = load("theme", null); if (th) document.documentElement.setAttribute("data-theme", th);
+
+  render();
+})();
+</script>
+
+</body>
+</html>
